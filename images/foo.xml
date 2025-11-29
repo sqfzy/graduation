@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" modified="2023-10-27T10:00:00.000Z" agent="5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36" etag="ring-sig-voting-arch" version="21.8.2" type="device">
+  <diagram id="RngSigVotingArch" name="Ring Sig Voting Architecture">
+    <mxGraphModel dx="1434" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary_offchain" value="OFF-CHAIN (Client Side)" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fillColor=#f5f5f5;fontColor=#333333;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=10;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="400" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_onchain" value="ON-CHAIN (Substrate Node)" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=10;spacingTop=10;" parent="1" vertex="1">
+          <mxGeometry x="520" y="80" width="600" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_voter" value="Voter" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="80" y="280" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="client_app" value="Voting Client Application&#xa;(CLI / Web UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="160" y="270" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="crypto_engine" value="Ring Signature Engine&#xa;(Crypto Library)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="160" y="420" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rpc_client" value="RPC Client Connection&#xa;(Polkadot JS API / subxt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="340" y="270" width="80" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="node_service" value="Substrate Node Service&#xa;(Networking, DB, Consensus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="540" y="120" width="560" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime_wasm" value="RUNTIME (WASM)" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;spacingTop=10;" parent="1" vertex="1">
+          <mxGeometry x="560" y="170" width="520" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_system" value="System Pallets&#xa;(Balances, Sudo, etc.)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="590" y="220" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pallet_voting" value="Pallet Voting&#xa;(pallets/voting/src/lib.rs)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;verticalAlign=top;spacingTop=5;" parent="1" vertex="1">
+          <mxGeometry x="760" y="220" width="300" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="extrinsics_group" value="Extrinsics (Calls)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="780" y="260" width="120" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="call_create" value="create_proposal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;" parent="1" vertex="1">
+          <mxGeometry x="790" y="290" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="call_vote" value="vote&#xa;(Signed Call)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="790" y="340" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="verifier_logic" value="Ring Signature Verifier&#xa;(Using ring-sig-viz lib)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="930" y="340" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="storage_group" value="On-Chain Storage" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="930" y="430" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="storage_proposals" value="Map: Proposals" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="940" y="460" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="storage_votes" value="DoubleMap: Votes" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=6;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="940" y="500" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="Events&#xa;(ProposalCreated, VoteCast)" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="780" y="480" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_user_act" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="actor_voter" target="client_app" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_read_keys" value="1. Read Public Keys&#xa;of ring members (RPC)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fillColor=#e1d5e7;strokeColor=#9673a6;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="client_app" target="pallet_system" edge="1">
+          <mxGeometry x="0.0963" y="20" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="240" />
+              <mxPoint x="380" y="240" />
+              <mxPoint x="380" y="600" />
+              <mxPoint x="660" y="600" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow_gen_sig" value="2. Generate Ring Signature&#xa;(Off-chain)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="client_app" target="crypto_engine" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_sig_back" value="Signed Vote Data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="crypto_engine" target="client_app" edge="1">
+          <mxGeometry x="-0.2" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="380" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow_submit_tx" value="3. Submit Extrinsic&#xa;(call: vote + signature)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="client_app" target="call_vote" edge="1">
+          <mxGeometry x="-0.0789" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="360" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow_verify" value="4. Verify Signature" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="call_vote" target="verifier_logic" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_update_storage" value="5. If Valid: Store Vote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=2;" parent="1" source="verifier_logic" target="storage_votes" edge="1">
+          <mxGeometry x="-0.3684" y="15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="410" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow_emit_event" value="Emit Event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="call_vote" target="events" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+         <mxCell id="flow_create_prop" value="Create Proposal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" source="client_app" target="call_create" edge="1">
+          <mxGeometry x="-0.527" y="-15" relative="1" as="geometry">
+             <Array as="points">
+              <mxPoint x="320" y="310" />
+              <mxPoint x="320" y="305" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow_store_prop" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;" parent="1" source="call_create" target="storage_proposals" edge="1">
+           <Array as="points">
+              <mxPoint x="910" y="305" />
+              <mxPoint x="910" y="475" />
+            </Array>
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
